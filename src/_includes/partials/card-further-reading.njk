@@ -1,0 +1,29 @@
+{% set headingLevel = headingLevel | default("h2") %}
+{% set definedDate = definedDate | default(item.date) %}
+{% set showTags = showTags | default(true) %}
+
+<custom-card clickable>
+  <figure slot="image">
+    <img src="{{ item.data.image }}" alt="{{ item.data.alt }}" loading="eager" decoding="sync">
+  </figure>     
+  <{{ headingLevel }} slot="headline" class="text-step-2">
+    <a href="{{ item.url | url }}">{{ item.data.title }}</a>
+  </{{ headingLevel }}>
+  <span slot="date">{%- if item.data.draft -%}<span class="button" data-small-button data-button-variant='tertiary'> {% svg "misc/drafts" %} draft</span>{%- endif %} {% include "partials/date.njk" %}</span>
+  {% if showTags and item.data.tags.length > 1 %}
+    <div slot="tag" webc:nokeep>
+      {% for tag in item.data.tags %}
+        {% if tag != "posts" %}
+          <span class="button" data-small-button>#{{ tag }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% if item.data.series %}
+       <footer slot="footer"><span class="button" data-small-button style="--button-bg: {{ seriesMeta[item.data.series].accentColor | safe }}; --button-color: {{ seriesMeta[item.data.series].headerTextColor | safe }}; width: 100%" href="/series/{{ item.data.series | slugify }}"> {% svg "misc/stack" %} Part of the "{{ item.data.series }}" series</span></footer>
+  {% endif %}
+</custom-card>
+
+{% css "local" %}
+  {% include "css/custom-card.css" %}
+{% endcss %}

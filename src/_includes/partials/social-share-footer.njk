@@ -1,23 +1,23 @@
 <div class="share | cluster gutter-xs-s" data-module="share-footer-menu" style="font-size: var(--size-step-min-1);">
       <span class="share-label" style="font-size: var(--size-step-min-1);"> {% svg "misc/share" %} Share this post via:</span>      
-      <a href="https://bsky.app/intent/compose?text={{ title | urlencode }}%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener">
-        BlueSky
+      <a href="https://bsky.app/intent/compose?text={{ title | urlencode }}%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener" aria-label="Share on Bluesky" title="Share on Bluesky">
+        {% svg 'platform/bluesky' %}
       </a>
-      <a href="https://twitter.com/intent/tweet?text={{ title | urlencode }}&url={{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener">
-        X/Twitter
+      <a href="https://twitter.com/intent/tweet?text={{ title | urlencode }}&url={{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener" aria-label="Share on X/Twitter" title="Share on X/Twitter">
+        {% svg 'platform/x' %}
       </a>
-      <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener">
-        LinkedIn
+      <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" title="Share on LinkedIn">
+        {% svg 'platform/linkedin' %}
       </a>
-      <a href="https://share.joinmastodon.org/#text={{ title | urlencode }}%0A%0ARead%20at%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener">
-        Mastodon
+      <a href="https://share.joinmastodon.org/#text={{ title | urlencode }}%0A%0ARead%20at%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener" aria-label="Share on Mastodon" title="Share on Mastodon">
+        {% svg 'platform/mastodon' %}
       </a>
-      <a href="mailto:?subject={{ title | urlencode }}&body={{ title | urlencode }}%20-%20{{ description }}%0A%0ARead%20at%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener">
-       Email
+      <a href="mailto:?subject={{ title | urlencode }}&body={{ title | urlencode }}%20-%20{{ description }}%0A%0ARead%20at%20{{ page.url | url | absoluteUrl(meta.url) }}" target="_blank" rel="noopener" aria-label="Share via email" title="Share via email">
+       {% svg 'platform/email' %}
       </a>
       <span>
-        <button data-footer-share-trigger data-title="{{ title }}" data-url="{{ page.url | url | absoluteUrl(meta.url) }}">
-          <u>Copy...</u>
+        <button data-footer-share-trigger data-title="{{ title }}" data-url="{{ page.url | url | absoluteUrl(meta.url) }}" aria-label="Copy" title="Copy">
+          {% svg 'platform/link' %}
         </button>
       </span>
 </div>

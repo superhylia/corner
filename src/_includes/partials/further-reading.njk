@@ -1,0 +1,27 @@
+<nav class="further-reading-nav" style="margin: var(--space-2xs) 0;">
+  <p class="text-step-min-1"> Might I interest you in </p>
+  <h3> Further reading</h3>
+  <p class="text-step-min-1" style="padding-block-end: var(--space-s);"> I hope you enjoyed reading as I did writing. </p>
+  {% if previousPost and nextPost %}
+    <custom-masonry layout="50-50" style="padding-block-end: var(--space-s);"> {# style="--spot-color: var(--color-bg-accent);" #} 
+      {% set items = [nextPost, previousPost] %}
+      {% asyncEach item in items %}
+        {% set headingLevel = "h3" %}
+        {% set definedDate = item.data.date %} {# redefines date to be date of item within loop rather than calling default date of presumably article #}
+        {% include "partials/card-further-reading.njk" %}
+      {% endeach %}
+      </custom-masonry>
+    {% elif previousPost or nextPost %}
+    {% set previousPost2 = collections.posts | getPreviousCollectionItem(previousPost) %}
+    {% set nextPost2 = collections.posts | getNextCollectionItem(nextPost) %}
+      <custom-masonry layout="50-50" style="padding-block-end: var(--space-s);"> {# style="--spot-color: var(--color-bg-accent);" #}
+        {% set items = [nextPost or previousPost, nextPost2 or previousPost2] %} 
+        {% asyncEach item in items %}
+          {% set headingLevel = "h3" %}
+          {% set definedDate = item.data.date %} {# redefines date to be date of item within loop rather than calling default date of presumably article #}
+          {% include "partials/card-further-reading.njk" %}
+        {% endeach %}
+        </custom-masonry>
+  {% endif %}
+  {# Random from within tag; maybe from least populated tag #}
+</nav>

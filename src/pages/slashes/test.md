@@ -88,6 +88,12 @@ https://www.youtube.com/watch?v=mWCYnRia01w
 
 https://www.youtube.com/watch?v=glCZdc4yniQ&pp=ygUUbWV0cm9pZCAyIGNvbW1lcmNpYWw%3D
 
+<div>
+<custom-youtube @slug="glCZdc4yniQ" @label="A comprehensive video comparison of Donkey Kong in its many iterations, uploaded by retrosutra"></custom-youtube>
+</div>
+
+https://youtube.com/watch?v=FIynIH-t9jo
+
 <div metroidgif style="min-height: 83px; margin-left: auto; margin-right: auto">{% image "/assets/88x31.gif" %}</div>
 
 <style>
