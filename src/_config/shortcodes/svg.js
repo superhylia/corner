@@ -14,7 +14,12 @@ const errorSrcRequired = shortcodeName => {
 // Handles SVG processing
 const processSvg = async ({src, title = '', className = '', styleName = ''}) => {
   const svgData = readFileSync(`./src/assets/svg/${src}.svg`, 'utf8');
-  const {data} = await optimize(svgData);
+  const {data} = await optimize(svgData, {
+    plugins: [
+      'preset-default',
+      'removeDimensions',
+    ],
+  });
 
   const attrs = [];
   let titleEl = '';
