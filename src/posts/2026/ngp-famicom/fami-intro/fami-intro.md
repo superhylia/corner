@@ -11,8 +11,8 @@ hero:
   bg: '#88131a'
   accent: '#ffa700'
   caption: '#f0ecdb'
-  text-light: '#88131a'
-  text-dark: '#ffa700'
+  text_light: '#88131a'
+  text_dark: '#ffa700'
 series: "New Gaze Plus: The NES/Famicom & The Weight of Age"
 order: 1
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mfzncyz57s26
