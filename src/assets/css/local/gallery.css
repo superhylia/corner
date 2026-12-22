@@ -7,6 +7,7 @@
 .gallery dialog + button {
   all: unset;
   cursor: pointer;
+  transition: opacity var(--transition-duration) var(--transition-timing);
   margin: 0;
   width: 100%;
   display: block;
@@ -20,8 +21,12 @@
   aspect-ratio: 1;
 }
 
+.gallery dialog + button:hover {
+  opacity: 0.9;
+}
+
 .gallery dialog + button:focus-visible {
-  outline: 3px solid var(--focus-color, currentColor);
+  outline: var(--focus-stroke-width, var(--stroke-width-emphasis)) solid var(--focus-color, currentColor);
   outline-offset: var(--focus-offset, 0.3ch);
 }
 
@@ -34,6 +39,7 @@
 .gallery dialog + button img {
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: var(--gallery-object-position, center);
   width: 100%;
   display: block;
 }
@@ -42,7 +48,6 @@
   display: none;
 }
 
-
 /* Don't indicate interactivity without JS */
 is-land:not(:defined) .gallery dialog + button {
   cursor: default;
@@ -50,7 +55,7 @@ is-land:not(:defined) .gallery dialog + button {
 
 .gallery dialog::backdrop {
   background-image: var(--gradient-stripes);
-  opacity: 0.9;
+  opacity: 0.95;
   filter: brightness(50%);
 }
 
@@ -59,9 +64,24 @@ is-land:not(:defined) .gallery dialog + button {
   max-inline-size: 90vw;
   object-fit: contain;
   border: none;
+  display:block;
+  width: auto;
+  height: auto;
 }
 
 .gallery dialog figcaption {
   color: var(--color-light);
 }
 
+.gallery dialog .feature {
+  position: relative;
+  display: inline-block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+
+.gallery dialog .feature picture,
+.gallery dialog .feature img {
+  display: block;
+}

@@ -9,19 +9,19 @@
   <{{ headingLevel }} slot="headline" class="text-step-2">
     <a href="{{ item.url | url }}">{{ item.data.title }}</a>
   </{{ headingLevel }}>
-  <span slot="date">{%- if item.data.draft -%}<span class="button" data-small-button data-button-variant='tertiary'> {% svg "misc/drafts" %} draft</span>{%- endif %} {% include "partials/date.njk" %}</span>
+  <span slot="date">{%- if item.data.draft -%}<span class="button" data-button-size="small" data-button-variant='tertiary'><span> {% svg "misc/drafts" %} draft</span></span>{%- endif %} {% include "partials/date.njk" %}</span>
   {% if showTags and item.data.tags.length > 1 %}
     <div slot="tag" webc:nokeep>
       {% for tag in item.data.tags %}
         {% if tag != "posts" %}
-          <span class="button" data-small-button>#{{ tag }}</span>
+          <span class="button" data-button-size="small"><span>#{{ tag }}</span></span>
         {% endif %}
       {% endfor %}
     </div>
   {% endif %}
   <div slot="content" webc:nokeep>{{ item.data.description | markdownFormat | safe }}</div>
   {% if item.data.series %}
-       <footer slot="footer"><span class="button" data-small-button style="--button-bg: {{ seriesMeta[item.data.series].accentColor | safe }}; --button-color: {{ seriesMeta[item.data.series].headerTextColor | safe }}; width: 100%" href="/series/{{ item.data.series | slugify }}"> {% svg "misc/stack" %} Part of the "{{ item.data.series }}" series</span></footer>
+       <footer slot="footer"><span class="button" data-button-size="small" style="--button-bg: {{ seriesMeta[item.data.series].accentColor | safe }}; --button-color: {{ seriesMeta[item.data.series].headerTextColor | safe }}; width: 100%" href="/series/{{ item.data.series | slugify }}"> {% svg "misc/stack" %} Part of the "{{ item.data.series }}" series</span></footer>
   {% endif %}
 </custom-card>
 

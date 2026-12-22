@@ -68,6 +68,8 @@ p.comment-text {
     width: var(--icon-size);
     border-radius: var(--icon-radius);
     margin-right: 1em;
+    margin-inline-start: 0;
+    flex-shrink: 0;
 }
 
 .comment-replies {

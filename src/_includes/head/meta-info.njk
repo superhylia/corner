@@ -9,8 +9,9 @@
 {% endset %}
 
 <meta name="description" content="{{ metaDescription | unescape}}" />
-<meta name="theme-color" content="{{ meta.themeDark }}" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="{{ meta.themeLight }}" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="{{ hero.bg or meta.themeColor }}"/>
+<meta name="theme-color" content="{{ hero.bg or meta.themeDark }}" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="{{ hero.bg or meta.themeLight }}" media="(prefers-color-scheme: light)" />
 <!-- Search Engines -->
 <meta name="robots" content="index,follow" />
 <meta name="googlebot" content="index,follow" />
@@ -91,6 +92,14 @@
 {% endif %}
 <meta name="twitter:dnt" content="on" />
 
+<!-- oEmbed for clickable author/provider links in Discord -->
+<link
+  rel="alternate"
+  type="application/json+oembed"
+  href="{{ meta.url }}/oembed.json"
+  title="{{ meta.siteName }}"
+/>
+
 <!-- RSS Autodiscovery. Loops over meta.blog.feedLinks -->
 {% for feedLink in meta.blog.feedLinks %}
   <link
@@ -107,4 +116,3 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | url }}" />
 <!-- use-credentials: the manifest is fetched without cookies by default, which fails on password protected sites -->
 <link rel="manifest" href="{{ '/site.webmanifest' | url }}" crossorigin="use-credentials" />
-<meta name="theme-color" content="#F31A4E" /> 

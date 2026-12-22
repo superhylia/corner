@@ -11,11 +11,11 @@
 
 .mainnav ul {
   /* configuration */
-  --gutter: var(--space-xs);
+  --gutter: var(--space-m);
   --cluster-vertical-alignment: normal;
   --cluster-wrap: wrap;
   --cluster-direction: column;
-  --nav-list-background: var(--color-bg);
+  --nav-list-background: var(--hero-bg, var(--color-bg));
   --nav-list-shadow: -5px 0 11px 0 hsl(0 0% 0% / 0.2);
   --nav-list-height: 100dvh;
   --nav-list-padding-block: var(--space-2xl);
@@ -63,21 +63,31 @@
 }
 
 .mainnav [data-drawer-toggle] {
-  --gutter: var(--space-2xs);
-  --cluster-vertical-alignment: center;
-  background: var(--color-bg);
+  --button-gap: var(--space-xs);
+  --button-block-padding: var(--space-2xs);
+  --button-inline-padding: 0;
+  --button-decoration-line: none;
+  --button-font-weight: var(--font-bold);
+  --button-text-transform: uppercase;
+  --button-font-family: var(--font-display);
+  --button-font-size: var(--size-step-min-1);
   display: var(--nav-button-display, inline-flex);
   position: relative;
   z-index: 2;
-  padding: var(--space-2xs) 0;
-  line-height: var(--leading-flat);
+}
+
+@media screen(ltnavigation) {
+  .mainnav [data-drawer-toggle] + ul {
+    --gutter: 0;
+    --cluster-wrap: nowrap;
+  }
 }
 
 .mainnav [data-drawer-toggle][aria-expanded='true'] + ul {
-  --cluster-wrap: nowrap;
   --nav-list-visibility: visible;
   --nav-list-transform: translateX(0);
   --nav-list-opacity: 1;
+  padding-inline-end: var(--gap);
   overflow-y: auto;
 }
 
@@ -85,82 +95,58 @@ body:has([data-drawer-toggle][aria-expanded='true']) {
   overflow: hidden;
 }
 
-.mainnav span {
-  font-weight: var(--font-bold);
-  text-transform: uppercase;
-  font-family: var(--font-display);
-  font-size: var(--size-step-min-1);
-}
-
 .mainnav svg {
-  block-size: 0.9em;
-  color: var(--color-text);
-  stroke-width: 3;
+  --icon-color: var(--hero-caption, var(--color-text));
+
+  block-size: var(--icon-size);
+  color: var(--icon-color);
+  stroke-width: var(--stroke-width-icons);
 }
 
 .mainnav [aria-expanded='true'] svg {
   transform: rotate(45deg);
 }
 
-.mainnav :is(a, [data-submenu-toggle]) {
-  /* configuration */
-  --nav-item-background: transparent;
-  --nav-item-text-color: var(--color-text);
-  --nav-item-padding: var(--space-xs) var(--space-2xs);
-  --nav-item-decoration-color: transparent;
-  --nav-item-font-size: var(--size-step-0);
-  --nav-item-font-weight: var(--font-bold);
-
-  background: var(--nav-item-background);
-  color: var(--nav-item-text-color);
-  font-size: var(--nav-item-font-size);
-  padding: var(--nav-item-padding);
-  display: block;
-  border-radius: var(--border-radius-medium);
-  text-decoration-line: underline;
-  text-decoration-color: var(--nav-item-decoration-color);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.2em;
-}
-
-.mainnav:has(.nav-sublist) :is(a, [data-submenu-toggle]) {
-  font-weight: var(--nav-item-font-weight);
-}
-
-.mainnav [data-submenu-toggle] {
-  gap: var(--space-2xs);
-  display: flex;
-  inline-size: 100%;
-  align-items: center;
-  justify-content: space-between;
+.mainnav [data-drawer-toggle] svg {
+  --icon-size: 1ch;
 }
 
 .mainnav [data-submenu-toggle] svg {
-  margin-inline-end: calc(var(--gap) - var(--nav-list-padding-inline));
+  --icon-size: 0.8ch;
 }
 
-.mainnav :is(a, [data-submenu-toggle]):hover {
-  --nav-item-background: transparent;
-  --nav-item-text-color: var(--color-text);
-  --nav-item-decoration-color: var(--color-bg-accent-2);
+.mainnav :is(a.button, [data-submenu-toggle]) {
+  inline-size: 100%;
 }
 
-.mainnav [aria-current='page'],
-.mainnav [data-state='active'] {
-  --nav-item-background: var(--color-bg);
-  --nav-item-text-color: var(--color-primary);
-  --nav-item-decoration-color: var(--color-primary);
+/* .mainnav:has(.nav-sublist) :is(a.button, [data-submenu-toggle]) {
+  --button-font-weight: var(--font-bold);
+} */
+
+.mainnav [data-submenu-toggle] {
+  gap: var(--space-xs);
+  justify-content: space-between;
 }
 
-/* current parent (if submenu) */
+.mainnav .button {
+  --button-block-padding: var(--space-s);
+  --button-inline-padding: 0;
+  --button-selected-bg: var(--hero-bg, var(--color-bg));
+  --button-selected-color: var(--hero-caption, var(--color-primary));
+  --button-selected-decoration-color: var(--hero-caption, var(--color-primary));
+}
+
+.mainnav .button[aria-current='page'],
+.mainnav .button[data-state='active'] {
+  --button-hover-color: var(--button-selected-color);
+}
+
+/* parent when child is current page */
 li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
-  --nav-item-background: var(--color-bg);
-  --nav-item-text-color: var(--color-text);
-  --nav-item-decoration-color: var(--color-text);
+  --button-decoration-color: var(--color-text);
 }
 
 /* sub menu */
-
 .mainnav [data-submenu-toggle][aria-expanded='false'] + ul {
   display: none;
 }
@@ -169,7 +155,7 @@ li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
   --gutter: 0;
   --cluster-direction: column;
   --nav-sublist-position: relative;
-  --nav-sublist-background: var(--color-bg);
+  --nav-sublist-background: var(--hero-bg, var(--color-bg));
   --nav-sublist-width: 100%;
   --nav-list-visibility: visible;
   --nav-list-opacity: 1;
@@ -183,18 +169,14 @@ li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
   z-index: 2;
 }
 
-.mainnav .nav-sublist a {
-  --nav-item-font-weight: var(--font-regular);
-}
-
 @media screen(navigation) {
   .mainnav {
     --nav-position: static;
     --nav-button-display: none;
   }
 
-  .mainnav :is(a, [data-submenu-toggle]) {
-    --nav-item-font-weight: var(--font-regular);
+  .mainnav:has(.nav-sublist) :is(a.button, [data-submenu-toggle]) {
+    --button-font-weight: var(--font-regular);
   }
 
   .mainnav ul {
@@ -210,34 +192,35 @@ li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
     --nav-list-opacity: 1;
   }
 
-  .mainnav [aria-current='page'],
-  .mainnav [data-state='active'],
-  li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
-    --nav-item-background: transparent;
-    --nav-item-text-color: var(--color-primary);
-    --nav-item-decoration-color: var(--color-primary);
-  }
-
-  .mainnav [data-submenu-toggle] {
+  .mainnav :is(a.button, [data-submenu-toggle]) {
     inline-size: auto;
   }
 
-  .mainnav [data-submenu-toggle] svg {
-    margin-inline-end: 0;
+  .mainnav [aria-current='page'],
+  .mainnav [data-state='active'],
+  li:has(ul a[aria-current='page']) > [data-submenu-toggle] {
+    --button-bg: transparent;
+    --button-hover-bg: transparent;
   }
 
   .mainnav .nav-sublist {
     --nav-sublist-position: absolute;
-    --nav-sublist-background: var(--color-bg);
-    --nav-sublist-border: var(--color-text);
+    --nav-sublist-background: var(--hero-bg, var(--color-bg));
     --nav-sublist-width: max-content;
+    --nav-sublist-border: var(--color-text);
     --nav-list-padding-block: var(--space-xs);
-    --nav-list-padding-inline: var(--space-xs);
+    --nav-list-padding-inline: var(--space-s);
+    --nav-sublist-border: var(--color-text);
     border: 3px solid var(--nav-sublist-border);
-    inset-block-start: var(--space-xl);
-    inset-inline-start: var(--space-2xs);
+    inset-block-start: 100%;
+    inset-inline-start: 0;
     width: fit-content;
   }
+}
+
+.mainnav .button[data-button-variant=text-underline], .mainnav .button[data-button-variant=text] {
+  --button-color: var(--hero-caption, var(--color-text));
+  /* --button-hover-decoration-color */
 }
 
 /* Repeat the settings to provide a different styling when JavaScript is disabled or drawerNav is set to false. The selector
@@ -256,11 +239,14 @@ assumes that the button doesn’t exist without JS, making the list the first ch
   --nav-list-opacity: 1;
 }
 
+.mainnav ul:first-child :is(a.button, [data-submenu-toggle]) {
+  inline-size: auto;
+}
+
 .mainnav ul:first-child [aria-current='page'],
 .mainnav ul:first-child [data-state='active'] {
-  --nav-item-background: transparent;
-  --nav-item-text-color: var(--color-primary);
-  --nav-item-decoration-color: var(--color-primary);
+  --button-bg: transparent;
+  --button-hover-bg: transparent;
 }
 
 /* make menu wrap without drawer */

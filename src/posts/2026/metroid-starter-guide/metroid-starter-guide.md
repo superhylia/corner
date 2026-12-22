@@ -8,6 +8,12 @@ image: '/posts/2026/metroid-starter-guide/artwork.png'
 alt: 'Samus poses in her Power Suit in front of several enemies and characters from the series.'
 credit: '[Chozo Archives in Metroid Dread.](https://breezewiki.com/metroid/wiki/File:MD_Chozo_Archives_09.jpeg).'
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mx3jqwzcks2o
+hero:
+  bg: '#ef9325'
+  accent: '#6f1930'
+  caption: '#6f1930'
+  text_light: '#6f1930'
+  text_dark: '#ef9325'
 draft: 
 ---
 

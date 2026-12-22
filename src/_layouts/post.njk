@@ -3,83 +3,90 @@ layout: base
 schema: BlogPosting
 ---
 
-<div class="region" style="--region-space-top: var(--space-l-xl)" data-pagefind-body>
-  <div class="wrapper flow prose">
-    <h1>{{ title }}</h1>
+<article data-pagefind-body>
+  <div class="wrapper flow prose post-hero">
+      <h1>{{ title }}</h1>
 
-      {% if image %}
-      <!-- image -->
-      {%
-        imageKeys {
-          "src": image,
-          "alt": alt or "",
-          "caption": description,
-          "credit": credit,
-          "loading": "eager"
-        }
-      %}
-      {% endif %}
+        {% if image %}
+        <!-- image -->
+        {%
+          imageKeys {
+            "src": image,
+            "alt": alt or "",
+            "caption": description,
+            "credit": credit,
+            "loading": "eager"
+          }
+        %}
+        {% endif %}
 
-    <div class="meta | cluster gutter-xs-s">
-      <!-- draft status -->
-      {%- if draft -%}
-        <span class="button" data-small-button data-button-variant="tertiary"> {% svg "misc/drafts" %} draft</span>
-      {%- endif %}
-      <!-- date -->
-      {% set definedDate = date %} {% include "partials/date.njk" %}•
-      <span>~{{ content | readingTime }} read</span>
-      {% include 'partials/social-share.njk' %}
-    </div>
-
-    {% if series %}
-      <div class="seriestop | cluster gutter-xs-s">
-        <a class="button" data-small-button style="--button-bg: {{ seriesMeta[series].accentColor | safe }}; --button-color: {{ seriesMeta[series].headerTextColor | safe }}; width: 100%" href="/series/{{ series | slugify }}"> {% svg "misc/stack" %} Part of the "{{ series }}" series</a>
+      <div class="meta | cluster gutter-xs-s" style="margin-block-start: var(--space-xs);">
+        <!-- draft status -->
+        {%- if draft -%}
+          <span class="button" data-button-size="small" data-button-variant="tertiary"><span> {% svg "misc/drafts" %} draft</span></span>
+        {%- endif %}
+        <!-- date -->
+        {% set definedDate = date %} {% include "partials/date.njk" %}•
+        <span>~{{ content | readingTime }} read</span>
+        {% include 'partials/social-share.njk' %}
       </div>
-    {% endif %}
 
-    {{ content | safe }}
-    {% include 'partials/edit-on.njk' %}
-    <hr>
-    {% include 'partials/social-share-footer.njk' %}
-    <div class="tags | cluster gutter-xs-s" style="margin-block-end: var(--flow-space, 1em);">
-    {% if tags.length > 1 %}
-      <!-- tags -->
-      <span class="tags-label" style="font-size: var(--size-step-min-1);"> {% svg "misc/bookmark" %} Tags:</span> {% for tag in tags %}{% if tag != "posts" %}
-        <a class="button" href="/tags/{{ tag | slugify }}/" data-small-button> #{{ tag }} </a>
+      {% if series %}
+        <div class="seriestop | cluster gutter-xs-s">
+          <a class="button" data-button-size="small" style="--button-bg: {{ seriesMeta[series].accentColor | safe }}; --button-color: {{ seriesMeta[series].headerTextColor | safe }}; width: 100%" href="/series/{{ series | slugify }}"> {% svg "misc/stack" %} Part of the "{{ series }}" series</a>
+        </div>
       {% endif %}
-      {% endfor %}
-    {% endif %}
+    </div>
+  <div class="region" style="--region-space-top: var(--space-m); --region-space-bottom: var(--space-s);" data-pagefind-body>
+    <div class="wrapper flow prose">
+
+      {{ content | safe }}
+      {% include 'partials/edit-on.njk' %}
+      <hr>
+      {% include 'partials/social-share-footer.njk' %}
+      <div class="tags | cluster gutter-xs-s" style="margin-block-end: var(--flow-space, 1em);">
+      {% if tags.length > 1 %}
+        <!-- tags -->
+        <span class="tags-label" style="font-size: var(--size-step-min-1);"> {% svg "misc/bookmark" %} Tags:</span> {% for tag in tags %}{% if tag != "posts" %}
+          <a class="button" href="/tags/{{ tag | slugify }}/" data-button-size="small"> #{{ tag }} </a>
+          <meta data-pagefind-filter="Tag:{{ tag }}">
+        {% endif %}
+        {% endfor %}
+      {% endif %}
+      </div>
     </div>
   </div>
+  </article>
 
 
-{% if series %}
-  <div class="series | section">
-      <section class="section__inner wrapper flow prose" style="padding-block-start: var(--space-l); padding-block-end: var(--space-l); --spot-color: {{ seriesMeta[series].accentColor | safe }}; color: {{ seriesMeta[series].headerTextColor | safe}};">
-        {% svg "misc/stack" %}
-        {% include 'partials/series-nav.njk' %}
-      </section>
-    </div>
-{% endif%}
-
-{% set previousPost = collections.posts | getPreviousCollectionItem %}
-{% set nextPost = collections.posts | getNextCollectionItem %}
-<div class="further-reading | section">
-    <section class="section__inner wrapper flow prose" style="padding-block-start: var(--space-l); padding-block-end: var(--space-l); background-color: var(--color-text); color: var(--color-bg);">
-      {% svg "misc/catchup" %}
-      {% include 'partials/further-reading.njk' %}
+  {% if series %}
+    <meta data-pagefind-filter="Series:{{ series }}">
+    <section class="series | section" style="--series-bg: {{ seriesMeta[series].accentColor | safe }}; --series-text: {{ seriesMeta[series].headerTextColor | safe}};">
+        <div class="section__inner wrapper flow prose">
+          {% svg "misc/stack" %}
+          {% include 'partials/series-nav.njk' %}
+      </div>
     </section>
-  </div>
+  {% endif%}
 
-
-{% if bskyurl %}
-  <div class="comments | section">
-      <section class="section__inner wrapper flow prose" style="padding-block-start: var(--space-l); --spot-color: --color-bg; ">
-        {% svg "misc/reply" %}
-        {% include 'partials/bsky.njk' %}
-      </section>
+  {% set previousPost = collections.posts | getPreviousCollectionItem %}
+  {% set nextPost = collections.posts | getNextCollectionItem %}
+  <section class="further-reading | section">
+      <div class="section__inner wrapper flow prose">
+        {% svg "misc/catchup" %}
+        {% include 'partials/further-reading.njk' %}
     </div>
-{% endif%}
+  </section>
+
+
+  {% if bskyurl %}
+    <section class="comments | section">
+      <div class="section__inner wrapper flow prose">
+          {% svg "misc/reply" %}
+          {% include 'partials/bsky.njk' %}
+      </div>
+    </section>
+  {% endif %}
 
   <!--  h-card infos: https://indieweb.org/authorship -->
   <div hidden class="h-entry">
@@ -92,9 +99,6 @@ schema: BlogPosting
       alt="{{ meta.author.name }}"
     />
   </div>
-  
-</div>
-</article>
 
 
 

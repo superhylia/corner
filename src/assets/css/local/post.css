@@ -1,18 +1,25 @@
 @import url("https://cdnjs.cloudflare.com/ajax/libs/Primer/19.1.1/tooltips.min.css");
 
 .post article h1 {
-  font-size: var(--size-step-6);
-}
-
-.post article h2 {
   font-size: var(--size-step-3);
 }
 
-.post article h3 {
+.post article h2 {
   font-size: var(--size-step-2);
+  color: var(--hero-color, var(--color-text));
 }
 
-/* make featured image alwyays 16/9 */
+.post article h3 {
+  font-size: var(--size-step-1);
+  color: var(--hero-color, var(--color-text));
+}
+
+.post article h4 {
+  font-size: var(--size-step-1);
+  color: var(--hero-color, var(--color-text));
+}
+
+/* make featured image always 16/9 */
 .post h1 + :is(picture, figure) img {
   max-inline-size: var(--max-img-width, 100%);
   /* Ensure the image behaves like a block and clears margins */
@@ -26,6 +33,7 @@
   object-position: center;
   /* Add this to prevent 'bleeding' if the container is weird */
   overflow: hidden;
+  inline-size: 100%;
 }
 
 .post date {
@@ -39,4 +47,101 @@
 
 .post .toc-list {
     margin-block-start: 0em;
+}
+
+.post-hero {
+  background-color: var(--hero-bg, var(--color-bg));
+  color: var(--hero-caption, var(--color-text));
+  padding-block-start: var(--space-s);
+  padding-block-end: var(--space-s);
+}
+
+.post-hero figure figcaption {
+  font-size: var(--size-step-0);
+  text-align: start;
+  justify-content: flex-start;
+  margin-inline: 0;
+  max-inline-size: 60ch;
+}
+
+.post-hero figure figcaption::after {
+  content: none;
+}
+
+.post-hero figure {
+  margin-bottom: var(--space-xs);
+  --stroke-color: var(--hero-accent, var(--color-bg-accent-2));
+  --stroke: var(--stroke-width) solid var(--stroke-color);
+}
+
+.post-hero h1 {
+  color: var(--hero-accent, var(--color-text));
+  text-align: right;
+}
+
+.post-hero ::selection {
+  background-color: var(--hero-accent, var(--color-text));
+  color: var(--hero-bg, var(--color-bg));
+}
+
+.post-hero .credit {
+  color: var(--hero-accent, var(--color-text-accent));
+  background-color: var(--hero-bg, var(--color-bg));
+}
+
+.series {
+  margin-block: 0;
+  padding-block: var(--space-l);
+  background-color: var(--series-bg);
+  --spot-color: var(--series-bg);
+}
+
+.series > .section__inner {
+  background-color: var(--series-bg);
+  color: var(--series-text);
+}
+
+.further-reading {
+  margin-block: 0;
+  padding-block: var(--space-l);
+  --spot-color: var(--color-text);
+  background-color: var(--color-text);
+}
+
+.further-reading > .section__inner {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  --spot-color: initial;
+}
+
+.comments {
+  margin-block: 0;
+  padding-block: var(--space-l);
+  --spot-color: var(--color-bg);
+  background-color: var(--color-bg);
+}
+
+.comments > .section__inner {
+  background-color: var(--color-bg);
+}
+
+:root,
+:root[data-theme='light'] {
+  --hero-color: var(--hero-text_light, var(--color-text));
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hero-color: var(--hero-text_dark, var(--color-text));
+  }
+}
+:root[data-theme='dark'] {
+  --hero-color: var(--hero-text_dark, var(--color-text));
+}
+
+/* Paper/Flexoki light theme */
+:root,
+:root[data-theme='paper'] {
+  --hero-color: var(--hero-text_paper, var(--hero-text_light, var(--color-text)));
 }

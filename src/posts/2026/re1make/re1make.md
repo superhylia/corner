@@ -7,6 +7,12 @@ tags: ['games', 'resident-evil', 'remakes', 'survival-horror', 'review', 'capcom
 image: '/posts/2026/re1make/re1_ps3_crop.jpg'
 alt: 'A zombie (the 1st encountered in the game Resident Evil) stands slightly distorted in front of a raw black background, turning its eye toward the viewer.'
 credit: 'Capcom for the biohazard HD Remaster Collector''s Package.'
+hero:
+  bg: '#0a0605'
+  accent: '#d1dddd'
+  caption: '#d1dddd'
+  text_light: '#0a0605'
+  text_dark: '#d1dddd'
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mtqa6l2i5c2i
 lastEdit: 2026-03-23
 lastEditReason: to crop screenshots to 4:3 to match in-game resolution.

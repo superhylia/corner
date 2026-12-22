@@ -1,0 +1,14 @@
+---
+permalink: /oembed.json
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+---
+
+{
+  "version": "1.0",
+  "type": "link",
+  {# "author_name": {{ meta.author_name | dump | safe }},
+  "author_url": {{ meta.siteUrl | dump | safe }}, #}
+  "provider_name": {{ meta.siteName | dump | safe }},
+  "provider_url": {{ meta.url | dump | safe }}
+}

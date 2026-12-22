@@ -1,98 +1,70 @@
-table {
-  border: 0;
-  inline-size: 100%;
+table-saw {
   display: block;
+  max-inline-size: 100%;
   overflow-x: auto;
 }
 
-table br {
-  display: none;
-}
-
-thead {
-  border: none;
-  block-size: 1px;
-  margin: -1px;
-  padding: 0;
-  inline-size: 1px;
-}
-
-tr {
+table {
   border: var(--stroke);
-  margin-block-end:var(--space-s);flex-direction: column;
+  border-collapse: collapse;
+  inline-size: 100%;
 }
 
-th,
-td {
-  padding: var(--space-xs) var(--space-s);
-  vertical-align: sub;
-  white-space: nowrap;
+th {
+  text-align: left;
+  font-weight: var(--font-bold);
+  line-height: var(--leading-fine);
 }
 
-td {
+thead th {
+  padding-block: var(--space-s);
+}
+
+td,
+th {
+  padding: var(--space-xs);
+  min-inline-size: 10rem;
+  overflow-wrap: anywhere;
+}
+
+th:not(:only-of-type) {
   border-block-end: var(--stroke);
-  display: table-cell;
-  text-align: start;
+  background: var(--hero-bg, var(--color-bg-accent));
+  color: var(--hero-accent, var(--color-text));
 }
 
-td::before {
-  /* content: attr(data-label);
-  float: start;
-  font-weight: var(--font-bold); */
-  display: none;
+th:only-of-type {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 2px,
+    color-mix(in oklab, var(--color-text) 12%, transparent) 3px,
+    color-mix(in oklab, var(--color-text) 2%, transparent) 4px
+  );
 }
 
-/* td:last-child {
-  /* border-block-end: 0; 
-} */
+tr:not(:first-of-type) {
+  border-block-start: var(--stroke);
+}
+
+table-saw td::before {
+  background: var(--hero-bg, var(--color-bg-accent));
+  color: var(--hero-accent, var(--color-text));
+  font-weight: var(--font-bold);
+  line-height: var(--leading-fine);
+  padding: var(--space-xs);
+  border-inline-end: var(--stroke);
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+}
 
 @media screen(sm) {
-  table {
-    border-collapse: collapse;
-    margin: 0;
-    padding: 0;
-    table-layout: fixed;
-    display: table;
+  :is(th, td) ~ :is(th, td) {
+    border-inline-start: var(--stroke);
   }
 
-  table br {
-    display: block;
-  }
-
-  thead {
-    position: static;
-    text-align: start;
-    display: table-header-group;
-  }
-
-  caption {
-    margin: var(--space-xs) 0 var(--space-s);
-  }
-
-  tr {
-    border: 0;
-    padding: var(--space-xs);
-    margin: 0;
-    display: table-row;
-  }
-
-  tr:not(:last-child) {
-    border-block-end: var(--stroke);
-  }
-
-  td {
-    border: none;
-  }
-
-  td::before {
-    display: none;
-  }
-
-  th,
-  td {
-    padding: var(--space-s);
-    text-align: start;
-    display: table-cell;
-    white-space: normal;
+  tr + tr :is(th, td) {
+    border-block-start: var(--stroke);
   }
 }

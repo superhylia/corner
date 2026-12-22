@@ -8,4 +8,4 @@
   {% if post.url == page.url %}{% set currentIndex = loop.index0 %}{% endif %}
 {% endfor %}
 
-<a class="button" data-small-button style="--button-bg: {{ seriesMeta[series].accentColor | safe }}; width: 100%" href="/series/{{ series | slugify }}"> {% svg "misc/stack" %} #{{ currentIndex + 1 }}/{{ currentSeries.length }} of "{{ series }}" series</a>
+<a class="button" data-button-size="small" style="--button-bg: {{ seriesMeta[series].accentColor | safe }}; width: 100%" href="/series/{{ series | slugify }}"> {% svg "misc/stack" %} #{{ currentIndex + 1 }}/{{ currentSeries.length }} of "{{ series }}" series</a>

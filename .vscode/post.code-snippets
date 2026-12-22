@@ -1,0 +1,31 @@
+{
+	"Blog post frontmatter template.": {
+	"prefix": "post",
+	"body": [
+		"---",
+		"title: \"${1:example}\"",
+		"description: \"${2:example}\"",
+		"date: ${3:%CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE}",
+		"redirectFrom: ['/blog/${4:example}']",
+		"tags: ['${4:games,film,books}', '${6:example}']",
+		"image: '${7:example}'",
+		"alt: '${8:example}'",
+		"credit: '${9:My own screenshot of **.}'",
+		"hero:",
+		"  bg: '${10:example}'",
+		"  accent: '${11:example}'",
+		"  caption: '${12:example}'",
+		"  text_light: '${13:example}'",
+		"  text_dark: '${14:example}'",
+		"series: '{$15}'",
+		"order: '{$16}'",
+		"lastEdit: ${17:example}",
+		"lastEditReason: ${18:to...}",
+		"bskyurl: ${19}",
+		"draft: ${20:true,false}",
+		"---",
+		"$0"
+	],
+	"description": "Blog post frontmatter template."
+	}
+}

@@ -43,14 +43,6 @@ gallery2:
     caption: 'Inside the Somiedo Natural Park, Asturias'
 ---
 ## Alerts
-<!-- {% svg "misc/warning" %}
-{% svg "misc/caution" %}
-{% svg "misc/warning2" %}
-{% svg "misc/nuclear" %}
-{% svg "misc/remind" %}
-{% svg "misc/pin" %}
-{% svg "misc/info" %} -->
-
 > [!NOTE] Hey, listen!
 > Highlights information that users should take into account, even when skimming.
 
@@ -66,13 +58,25 @@ gallery2:
 > [!CAUTION]
 > Negative potential consequences of an action.
 
-{% include "partials/gallery.njk" %}
+## Tables
+
+| Technology | Fun fact                                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| HTML       | HTML (Hypertext Markup Language) was created by Sir Tim Berners-Lee in 1991 as a way to structure and link documents on the World Wide Web. |
+| CSS        | It's called "cascading" because styles can cascade down from parent elements to their children, allowing for inheritance and overriding.    |
+| JavaScript | TypeError: null is not an object                                                                                                            |
+
+| Syntax     | Description | Test Text       | Mood    | Snack risk |
+| ---------- | ----------- | --------------- | ------- | ---------- |
+| Header     | Title       | Here's this     | Calm    | Low        |
+| Paragraph  | Text        | And more        | Hopeful | Medium     |
+| List       | Snacks      | Crisps forever  | Feral   | High       |
+| Blockquote | Vibes       | “Just one more” | Unwise  | Critical   |
+| Code       | Chaos       | console.log(🍪) | Chaotic | Extreme    |
+| Footnote   | Fine print  | *terms apply*   | Guilty  | Denied     |
 
 {% set galleryItems = gallery2 %}
 {% include "partials/gallery.njk" %}
-
-![Built with Eleventy animated badge](/assets/88x31.gif)
-
 
 https://bsky.app/profile/6bghateaccount.bsky.social/post/3mrc7qdegu22f
 
@@ -86,13 +90,9 @@ https://www.twitch.tv/lifelightcafe
 
 https://www.youtube.com/watch?v=mWCYnRia01w
 
-https://www.youtube.com/watch?v=glCZdc4yniQ&pp=ygUUbWV0cm9pZCAyIGNvbW1lcmNpYWw%3D
-
 <div>
 <custom-youtube @slug="glCZdc4yniQ" @label="A comprehensive video comparison of Donkey Kong in its many iterations, uploaded by retrosutra"></custom-youtube>
 </div>
-
-https://youtube.com/watch?v=FIynIH-t9jo
 
 <div metroidgif style="min-height: 83px; margin-left: auto; margin-right: auto">{% image "/assets/88x31.gif" %}</div>
 
@@ -108,5 +108,7 @@ https://youtube.com/watch?v=FIynIH-t9jo
 
 <div data-gaming-blogs-widget class="no-indicator" style="min-height: 83px; margin-left: auto; margin-right: auto;"></div>
   <script src="https://www.warppoint.games/embed.js" async></script>
-  
-s
+
+{%- css "local" -%}
+  {%- include 'css/table.css' -%}
+{%- endcss -%}

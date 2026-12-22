@@ -15,7 +15,8 @@ permalink: 'blog/{% if pagination.pageNumber >=1 %}page-{{ pagination.pageNumber
       <h3 class="text-center" style="color: var(--color-text);">{{ meta.blog.description }}</h3>
     </div>
 
-    {% svg "divider/pixels", null, "divider" %}
+  {% svgKeys { "src": "divider/pixels", "className": "divider" } %}
+
   </header>
 
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">

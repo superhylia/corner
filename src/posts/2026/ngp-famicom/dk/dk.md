@@ -7,6 +7,12 @@ tags: ['new-gaze-plus', 'famicom', 'nes', 'weight-of-age', 'games', 'platformer'
 image: '/posts/2026/ngp-famicom/dk/dk.png'
 alt: 'Text introducing essay series New Gaze+: The Weight of Age is displayed on top. The art for Donkey Kong (1981) is displayed over a flat Famicom cartridge diagram with the essay title Take the Game Home as Chapter 1-1 in section Playing with Power.'
 credit: 'My own graphic design.'
+hero:
+  bg: '#88131a'
+  accent: '#ffa700'
+  caption: '#f0ecdb'
+  text_light: '#88131a'
+  text_dark: '#ffa700'
 series: "New Gaze Plus: The NES/Famicom & The Weight of Age"
 order: 2
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mlu6ajiaas2b

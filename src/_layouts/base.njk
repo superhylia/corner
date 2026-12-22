@@ -1,8 +1,16 @@
 {% set assetHash = helpers.random() %}
 
 <!doctype html>
-<html lang="{{ meta.lang }}">
-  <!-- The order of elements in the head follows recommendations by Harry Roberts. learn more here: https://www.youtube.com/watch?v=MHyAOZ45vnU -->
+<!-- The order of elements in the head follows recommendations by Harry Roberts. learn more here: https://www.youtube.com/watch?v=MHyAOZ45vnU -->
+<html lang="{{ meta.lang }}" {% if hero %} data-has-unique-theme="true"; {% endif %} 
+  style="
+    {% if hero.bg %} --hero-bg: {{ hero.bg }};{% endif %}
+    {% if hero.accent %} --hero-accent: {{ hero.accent }};{% endif %}
+    {% if hero.caption %} --hero-caption: {{ hero.caption }};{% endif %}
+    {% if hero.text_light %} --hero-text_light: {{ hero.text_light }}; {% endif %}
+    {% if hero.text_dark %} --hero-text_dark: {{ hero.text_dark }}; {% endif %}
+  "
+>
 
   <head>
     <!-- 1 charset/viewport -->

@@ -8,6 +8,12 @@ image: '/posts/2026/dmc1/dante_trish.png'
 alt: 'Dante and Trish stare at the camera in Devil May Cry.'
 credit: 'My own screenshot of *Devil May Cry*.'
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3n3y2fpvnqc2d
+hero:
+  bg: '#b62b43'
+  accent: '#200002'
+  caption: '#200002'
+  text_light: '#b62b43'
+  text_dark: '#b62b43'
 combat:
   - image: ./src/posts/2026/dmc1/ship_fight.png
     alt: 'Dante uses Alastor against an enemy while inside a pirate ship.'

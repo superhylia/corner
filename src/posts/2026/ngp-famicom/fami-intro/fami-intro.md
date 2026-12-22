@@ -7,6 +7,12 @@ tags: ['new-gaze-plus', 'famicom', 'weight-of-age', 'games', 'research', 'intro'
 image: '/posts/2026/ngp-famicom/fami-intro/intro.png' 
 alt: 'An illustrated diagram of the Family Computer is behind text introducing essay series New Gaze+: The Weight of Age by superhylia.dev.'
 credit: 'My own graphic design.'
+hero:
+  bg: '#88131a'
+  accent: '#ffa700'
+  caption: '#f0ecdb'
+  text-light: '#88131a'
+  text-dark: '#ffa700'
 series: "New Gaze Plus: The NES/Famicom & The Weight of Age"
 order: 1
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mfzncyz57s26

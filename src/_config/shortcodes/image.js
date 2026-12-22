@@ -67,11 +67,9 @@ const processImage = async options => {
 
   const imageSources = Object.values(metadata)
     .map(imageFormat => {
-      return `  <source type="${imageFormat[0].sourceType}" srcset="${imageFormat
-        .map(entry => entry.srcset)
-        .join(', ')}" sizes="${sizes}">`;
+      return `  <source type="${imageFormat[0].sourceType}" srcset="${imageFormat.map(entry => entry.srcset).join(', ')}" sizes="${sizes}">`;
     })
-    .join('\n');
+    .join('');
 
   const imageAttributes = stringifyAttributes({
     'src': lowsrc.url,
@@ -88,18 +86,11 @@ const processImage = async options => {
 
   const finalContainerClass = containerClass ? `feature ${containerClass}` : 'feature';
   
-
- const imageMarkup = `<div class="${finalContainerClass}"> 
-    ${pictureElement}
-      ${credit ? `<div class="credit">${markdownLib.renderInline(credit)}</div>` : ''}
-    </div>`;
+  const imageMarkup = `<div class="${finalContainerClass}">${pictureElement}${credit ? `<div class="credit">${markdownLib.renderInline(credit)}</div>` : ''}</div>`;
 
   if (caption) {
     const mdCaption = markdownLib.renderInline(caption);
-    return `<figure slot="image" style="text-align: center; margin-inline: auto;">
-      ${imageMarkup}
-      <figcaption>${mdCaption}</figcaption>
-    </figure>`;
+    return `<figure slot="image" style="text-align: center; margin-inline: auto;">${imageMarkup}<figcaption>${mdCaption}</figcaption></figure>`;
   }
 
 return `<div slot="image" class="gallery-item-wrapper">${imageMarkup}</div>`;  }

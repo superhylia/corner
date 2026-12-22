@@ -9,6 +9,12 @@ alt: 'A Vandal Shell from the 2026 game Marathon points her fingers in a gun-lik
 credit: '[Bungie](https://press.bungie.com/Marathon#?tab=screenshots-1&scrollto=).'
 bskyurl: https://bsky.app/profile/superhylia.dev/post/3mwex6oypdk25
 draft:
+hero:
+  bg: '#fd3a42'
+  accent: '#000040'
+  caption: '#000040'
+  text_light: '#000040'
+  text_dark: '#fd3a42'
 gallery:
   - image: ./src/posts/2026/marathon/death.png
     alt: 'A screenshot of *Marathon* showing a downed Vandal shell near-death about to exfil: MATTER TRANSFER IN 0:04.'

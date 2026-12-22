@@ -34,38 +34,91 @@ customGradients:
 
   <section class="flow region region-space-m">
     <h2 class="heading-line">Buttons</h2>
+    <p>
+      Use <code>class="button"</code> on <code>&lt;a&gt;</code> / <code>&lt;button&gt;</code> /
+      <code>&lt;span&gt;</code> with the visible label in a child <code>&lt;span&gt;</code> (for
+      <code>text-box</code>).
+      <br />
+      More options: <code>data-button-variant</code>, <code>data-button-size</code>,
+      <code>data-button-radius</code>. Add icons with
+      <code>{% raw %}{% svg %}{% endraw %}</code>.<br />Icon-only: add <code>data-button-icon</code>.
+    </p>
     <ul class="cluster" role="list">
       <li>
-        <a href="#" class="button">Default button</a>
+        <a href="#" class="button"><span>Default button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-button-variant="primary">primary button</a>
+        <a href="#" class="button" data-button-variant="primary"><span>primary button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-button-variant="secondary">secondary button</a>
+        <a href="#" class="button" data-button-variant="secondary"><span>secondary button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-button-variant="tertiary">tertiary button</a>
+        <a href="#" class="button" data-button-variant="tertiary"><span>tertiary button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-button-variant="quaternary">green button</a>
+        <a href="#" class="button" data-button-variant="quaternary"><span>green button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-ghost-button>Ghost button</a>
+        <a href="#" class="button" data-button-variant="ghost"><span>Ghost button</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-button-radius="hard">Hard edges</a>
+        <a href="#" class="button" data-button-variant="text"><span>Text button</span></a>
       </li>
       <li>
-        <a href="#" class="button"> {% svg "misc/star" %} Button with icon </a>
+        <a href="#" class="button" data-button-variant="text-underline"><span>Text underline</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-small-button>small button</a>
+        <a href="#" class="button" data-button-radius="hard"><span>Hard edges</span></a>
       </li>
       <li>
-        <a href="#" class="button" data-icon
-          ><span class="visually-hidden">Icon button</span>{% svg "misc/star" %}</a
+        <a href="#" class="button"
+          >{% svg "misc/star" %}<span>Button with icon</span>{% svg "misc/arrow-right" %}</a
         >
+      </li>
+      <li>
+        <a href="#" class="button" data-button-size="small"><span>small button</span></a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-size="large"><span>large button</span></a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-icon>
+          <span class="visually-hidden">Icon button</span>
+          {% svg "misc/star" %}
+        </a>
+      </li>
+      <li>
+        <a href="#" class="button" data-button-icon data-button-variant="primary">
+          <span class="visually-hidden">Icon button</span>
+          {% svg "misc/star" %}
+        </a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="button"
+          data-button-icon
+          data-button-variant="secondary"
+          data-button-size="small"
+          data-button-radius="hard"
+        >
+          <span class="visually-hidden">Icon button</span>
+          {% svg "misc/star" %}
+        </a>
+      </li>
+      <li>
+        <a
+          href="#"
+          class="button"
+          data-button-icon
+          data-button-variant="tertiary"
+          data-button-size="large"
+          data-button-radius="full"
+        >
+          <span class="visually-hidden">Icon button</span>
+          {% svg "misc/star" %}
+        </a>
       </li>
     </ul>
   </section>
@@ -147,23 +200,27 @@ customGradients:
         <a href="{{ designTokens.textSizes.meta.scaleGenerator }}">generated with Utopia</a>.
       </p>
 
-      <table class="sizes flow">
-        {%- for size in designTokens.textSizes.items -%}
+      <table class="sizes">
+        <thead>
           <tr>
-            <th scope="row">
-              <h3>{{ size.name }}</h3>
-            </th>
-            <td>
-              <span class="flow">
-                <p>{{ size.min }}px to {{ size.max }}px</p>
-                <code>var(--size-{{ size.name | slugify }})</code>
-              </span>
-            </td>
-            <td class="sizes-example">
-              <p style="font-size:var(--size-{{ size.name | slugify }})">{{ size.name }}</p>
-            </td>
+            <th scope="col">Name</th>
+            <th scope="col">Range</th>
+            <th scope="col">Custom property</th>
+            <th scope="col">Example</th>
           </tr>
-        {%- endfor -%}
+        </thead>
+        <tbody>
+          {%- for size in designTokens.textSizes.items -%}
+            <tr>
+              <th scope="row">{{ size.name }}</th>
+              <td>{{ size.min }}px to {{ size.max }}px</td>
+              <td><code>var(--size-{{ size.name | slugify }})</code></td>
+              <td class="sizes-example">
+                <p style="font-size:var(--size-{{ size.name | slugify }})">{{ size.name }}</p>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
       </table>
     </section>
   </div>
@@ -177,26 +234,30 @@ customGradients:
       <a href="{{ designTokens.spacing.meta.scaleGenerator }}">generated with Utopia</a>.
     </p>
 
-    <table class="spacing flow">
-      {%- for space in designTokens.spacing.items -%}
+    <table class="spacing">
+      <thead>
         <tr>
-          <th scope="row">
-            <h3>{{ space.name }}</h3>
-          </th>
-          <td>
-            <span class="flow">
-              <p>{{ space.min }}px to {{ space.max }}px</p>
-              <code>var(--space-{{ space.name | slugify }})</code>
-            </span>
-          </td>
-          <td>
-            <div
-              class="space"
-              style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
-            ></div>
-          </td>
+          <th scope="col">Name</th>
+          <th scope="col">Range</th>
+          <th scope="col">Custom property</th>
+          <th scope="col">Example</th>
         </tr>
-      {%- endfor -%}
+      </thead>
+      <tbody>
+        {%- for space in designTokens.spacing.items -%}
+          <tr>
+            <th scope="row">{{ space.name }}</th>
+            <td>{{ space.min }}px to {{ space.max }}px</td>
+            <td><code>var(--space-{{ space.name | slugify }})</code></td>
+            <td>
+              <div
+                class="space"
+                style="height:var(--space-{{ space.name | slugify }}); width:var(--space-{{ space.name | slugify }});"
+              ></div>
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
     </table>
   </section>
 </article>

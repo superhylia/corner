@@ -1,6 +1,4 @@
-/* Global variables.  */
-
-/* Basic variable definitions for color schemes */
+/* Global variables */
 :root {
   --gutter: var(--space-m-l);
   --transition-duration: 250ms;
@@ -9,7 +7,13 @@
   --tracking: -0.04ch;
   --tracking-s: -0.075ch;
   --tracking-wide: 0.04ch;
-  --stroke: 1px solid var(--color-bg-accent);
+  --stroke-color: var(--color-bg-accent-2);
+  --stroke-width: clamp(0.1rem, 0.08rem + 0.08vw, 0.15rem);
+  --stroke-width-relative: 0.15ex;
+  --stroke-width-icons: clamp(0.125rem, 0.08rem + 0.08vw, 0.125rem);
+  --stroke-width-emphasis: 0.25rem;
+  --stroke: var(--stroke-width) solid var(--stroke-color);
+  --underline-offset: 0.2ch;
 
   --gradient-rainbow: linear-gradient(90deg, #cf4662 10%, #fbbe25 30%, #62c95c 50%, #08bccb 75%, #a977d5 90%);
   --gradient-conic: conic-gradient(
@@ -44,6 +48,8 @@
   --color-text-accent: var(--color-gray-800);
   --color-bg-accent: var(--color-gray-100);
   --color-bg-accent-2: var(--color-gray-200);
+
+  --hero-color: var(--hero-text_light);
 }
 
 /* Dark theme */
@@ -60,6 +66,8 @@
     --color-text-accent: var(--color-gray-200);
     --color-bg-accent: var(--color-gray-800);
     --color-bg-accent-2: var(--color-gray-700);
+
+    --hero-color: var(--hero-text_dark);
   }
 }
 :root[data-theme='dark'] {
@@ -74,24 +82,12 @@
   --color-text-accent: var(--color-gray-200);
   --color-bg-accent: var(--color-gray-900);
   --color-bg-accent-2: var(--color-gray-800);
+
+  --hero-color: var(--hero-text_dark);
 }
 
 /* Paper/Flexoki light theme */
-@media (prefers-color-scheme: paper) {
-  :root {
-    --color-text: var(--color-flexoki-black);
-    --color-bg: var(--color-flexoki-paper);
-
-    --color-primary: var(--color-red-subdued);
-    --color-secondary: var(--color-blue-subdued);
-    --color-tertiary: var(--color-yellow-subdued);
-    --color-quaternary: var(--color-green-subdued);
-
-    --color-text-accent: var(--color-flexoki-base-600);
-    --color-bg-accent: var(--color-flexoki-base-100);
-    --color-bg-accent-2: var(--color-flexoki-base-200);
-  }
-}
+:root,
 :root[data-theme='paper'] {
   --color-text: var(--color-flexoki-black);
   --color-bg: var(--color-flexoki-paper);
@@ -104,4 +100,6 @@
   --color-text-accent: var(--color-flexoki-base-600);
   --color-bg-accent: var(--color-flexoki-base-100);
   --color-bg-accent-2: var(--color-flexoki-base-200);
+
+  --hero-color: var(--hero-text_light);
 }

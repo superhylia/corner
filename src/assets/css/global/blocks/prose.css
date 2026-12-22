@@ -6,7 +6,8 @@
 }
 
 .prose :is(pre, pre + *, figure, picture) {
-  --flow-space: var(--space-m-l);
+  --flow-space: var(--space-xs);
+  margin-block-start: var(--flow-space);
 }
 
 .prose :is(figure + *, picture + *) {
@@ -23,6 +24,10 @@
   hyphens: auto;
 }
 
+.prose a:not([class]) {
+  --link-decoration-color-hover: var(--hero-color, var(--color-primary));
+}
+
 @media screen(md) {
   .prose :is(h1, h2, h3) {
     overflow-wrap: unset;
@@ -35,7 +40,7 @@
 }
 
 .prose :is(p, li, dl, blockquote) {
-  max-inline-size: 60ch;
+  max-inline-size: 68ch;
   text-wrap: pretty;
 }
 
@@ -60,7 +65,7 @@
 
 /* marker only for "regular lists" */
 .prose :is(ul:not([class]):not([role='list'])) li::marker {
-  color: var(--color-primary);
+  color: var(--hero-color, var(--color-primary));
   content: '– ';
 }
 
@@ -73,20 +78,24 @@
 }
 
 .prose ol li::marker {
-  color: var(--color-primary);
+  color: var(--hero-color, var(--color-primary));
 }
 
 .prose img {
   border-radius: var(--border-radius-medium);
 }
 
+.prose :is(figure, picture, img:not([class])) {
+  display: block;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
 @media screen(ltsm) {
   .prose > *,
   .prose a {
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-    word-break: break-word;
-    /* Adds a hyphen where the word breaks, if supported (No Blink) */
+    overflow-wrap: anywhere;
     hyphens: auto;
   }
 }
