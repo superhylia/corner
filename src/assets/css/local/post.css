@@ -87,6 +87,7 @@
 .post-hero .credit {
   color: var(--hero-accent, var(--color-text-accent));
   background-color: var(--hero-bg, var(--color-bg));
+  border: 1px solid var(--hero-bg, var(--color-bg));
 }
 
 .series {

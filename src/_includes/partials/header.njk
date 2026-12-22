@@ -5,8 +5,8 @@
 
   <div class="repel ontop gutter-s">
     <a href="/" class="logo | button" data-button-variant="text" {{ indicateActiveHome }}>
-      {% svg "misc/logo" %}
-      <span class="font-display" style="--button-color: var(--hero-accent, var(--color-text)); --button-hover-color: var(--hero-accent, var(--color-text));">{{ meta.siteName }}</span>
+      {% svg "misc/logo", "", "", "fill: var(--hero-accent);" if hero else "" %}
+      <span class="font-display" style="color: var(--hero-accent, var(--color-text)); --button-color: var(--hero-accent, var(--color-text)); --button-hover-color: var(--hero-accent, var(--color-text));">{{ meta.siteName }}</span>
     </a>
     {% include "partials/main-nav.njk" %}
   </div>
