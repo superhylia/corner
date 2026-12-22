@@ -10,11 +10,11 @@ image: '/posts/2023/mg12-1st/mc_header.jpg'
 alt: 'The cover arts for both Metal Gear and Metal Gear 2: Solid Snake side by side. The former shows Snake holding his gun while the latter shows Metal Gear D trampling around Zanzibar Land.'
 credit: 'Konami for the Master Collection.'
 hero:
-  bg: '#fd3a42'
-  accent: '#000040'
-  caption: '#000040'
-  text_light: '#000040'
-  text_dark: '#fd3a42'
+  bg: '#ede9c9'
+  accent: '#053486'
+  caption: '#053486'
+  text_light: '#053486'
+  text_dark: '#ede9c9'
 ---
 > [!WARNING] WARNING: This review kinda sucks, but its worth keeping around.
 > This review is extremely old and describes my thoughts on my initial playthroughs of *Metal Gear* and *Metal Gear 2: Solid Snake* that I originally made all the way back on HowLongToBeat. Admittedly, I have very little interest in revisiting *MG1* anytime soon, but its been long enough that its worth the disclaimer. I still thought to repost my [reviews](https://howlongtobeat.com/user/superhylia/reviews/u-5900/1) from HLTB as well as [Backloggd](https://backloggd.com/u/superhylia/review/1837763/) so that all of my long-form reviews on that site reside on my own as well. In this case, they're probably the shortest posts I'll be making on here but whatever; here's the rest of the reviews as originally written. I added fitting images to go along with my original text.

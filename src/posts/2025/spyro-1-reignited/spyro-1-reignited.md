@@ -9,6 +9,12 @@ tags: ['games', 'review', 'remakes', 'spyro', 'platformer', 'collectathon', 'rep
 image: '/posts/2025/spyro-1-reignited/sunny_flight_s1r.jpg'
 alt: 'Spyro the Dragon overlooking a pond with a chest and several colored crystals in Sunny Flight.'
 credit: 'DarkSpyro.net'
+hero:
+  bg: '#4b256a'
+  accent: '#f39835'
+  caption: '#f39835'
+  text_light: '#4b256a'
+  text_dark: '#f39835'
 ---
 
 After years of having it on the backlog and a recent binge of Spyro content for whatever reason (shoutout [EPG](https://www.youtube.com/c/ExoParadigmGamer)), I decided to finally take the plunge on one of the original PlayStation's classics and one of the most revered collect-a-thons ever.

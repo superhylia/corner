@@ -8,8 +8,8 @@ alt: 'Solid Snake and Revolver Ocelot oppose each other, their stare deep in ref
 credit: Limited Edition artwork by the legend Yoji Shinkawa.
 hero:
   bg: '#e7e4c4'
-  accent: '#013588'
-  caption: '#013588'
+  accent: '#93261f'
+  caption: '#93261f'
   text_light: '#013588'
   text_dark: '#34AFE2'
 bskyurl: 'https://bsky.app/profile/superhylia.dev/post/3lgo7sydmi226'
