@@ -23,5 +23,5 @@
 }
 
 .footnote-backref:hover {
-  color: var(--color-primary);
+  color: var(--hero-color, var(--color-primary));
 }

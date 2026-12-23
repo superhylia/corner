@@ -210,6 +210,6 @@
 
 .share-button .button {
   --button-bg: var(--hero-accent, var(--color-text));
-  --button-color: color-mix(in oklab, var(--button-bg) 10%, var(--hero-bg));
-  --button-border-color: color-mix(in oklab, var(--button-bg) 80%, var(--hero-bg));
+  --button-color: color-mix(in oklab, var(--button-bg) 10%, var(--hero-bg, var(--color-bg)));
+  --button-border-color: color-mix(in oklab, var(--button-bg) 80%, var(--hero-bg, var(--color-text)));
 }

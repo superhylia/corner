@@ -6,6 +6,8 @@ const themeColors = {
   paper: '{{ meta.themePaper }}'
 };
 
+const themeOrder = ['light', 'paper', 'dark'];
+
 const theme = {
   value: getColorPreference()
 };
@@ -31,6 +33,28 @@ window.addEventListener('load', () => {
   darkThemeToggle.setAttribute('aria-pressed', theme.value === 'dark');
   paperThemeToggle.setAttribute('aria-pressed', theme.value === 'paper');
 });
+
+document.addEventListener('keydown', event => {
+  const target = event.target;
+  if (
+    target.tagName === 'INPUT' ||
+    target.tagName === 'TEXTAREA' ||
+    target.tagName === 'SELECT' ||
+    target.isContentEditable
+  ) {
+    return;
+  }
+
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) {
+    return;
+  }
+  const key = event.key.toLowerCase();
+  if ('t' === key) {
+    const idx = themeOrder.indexOf(theme.value);
+    const nextTheme = themeOrder[(idx + 1) % themeOrder.length];
+    onClick(nextTheme);
+  }
+  });
 
 // sync with system changes only while the visitor has not picked a theme
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({matches: isDark}) => {

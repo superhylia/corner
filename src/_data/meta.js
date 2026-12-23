@@ -77,7 +77,7 @@ export const navigation = {
   subMenu: true
 };
 export const themeSwitch = {
-  title: 'Theme',
+  title: 'Theme (t)',
   light: 'light',
   dark: 'dark',
   paper: 'paper',
@@ -117,3 +117,4 @@ export const viewRepo = {
   infoText: 'View this page on GitHub'
 };
 export const easteregg = true;
+export const versionName = "HUcaseal"

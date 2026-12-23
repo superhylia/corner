@@ -189,6 +189,7 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('slugify', filters.slugifyString);
   eleventyConfig.addFilter('unescape', filters.unescape);
   eleventyConfig.addFilter('readingTime', filters.readingTime); 
+  eleventyConfig.addFilter('readingLength', filters.readingLength); 
 
   // --------------------- Shortcodes
   eleventyConfig.addShortcode('svg', shortcodes.svgPositionalShortcode);

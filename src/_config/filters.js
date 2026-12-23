@@ -8,6 +8,7 @@ import {splitlines} from './filters/splitlines.js';
 import {striptags} from './filters/striptags.js';
 import {unescape} from './filters/unescape.js';
 import {readingTime} from './filters/readingTime.js';
+import {readingLength} from './filters/readingLength.js';
 
 export default {
   toISOString,
@@ -20,5 +21,6 @@ export default {
   sortAlphabetically,
   slugifyString,
   unescape,
-  readingTime
+  readingTime,
+  readingLength
 };
