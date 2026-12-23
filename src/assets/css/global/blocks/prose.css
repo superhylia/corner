@@ -92,6 +92,22 @@
   block-size: auto;
 }
 
+.prose details.toc-collapsible {
+  background-color: var(--hero-bg, var(--color-text));
+  color: var(--hero-accent, var(--color-bg));
+  padding: .5rem;
+  border-radius: var(--border-radius-medium);
+  border: var(--border-radius-small) solid var(--hero-color, var(--color-text));
+}
+
+.prose summary#table-of-contents {
+  font-weight: bold;
+}
+
+.prose li.toc-item::marker {
+  color: var(--hero-accent, var(--color-bg));
+}
+
 @media screen(ltsm) {
   .prose > *,
   .prose a {

@@ -10,8 +10,8 @@ hero:
   bg: '#e7e4c4'
   accent: '#93261f'
   caption: '#93261f'
-  text_light: '#013588'
-  text_dark: '#34AFE2'
+  text_light: '#93261f'
+  text_dark: '#e7e4c4'
 bskyurl: 'https://bsky.app/profile/superhylia.dev/post/3lgo7sydmi226'
 ---
 

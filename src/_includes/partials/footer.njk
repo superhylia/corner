@@ -3,10 +3,10 @@
     <div class="cluster gutter-s">
       <div class="brand | cluster gutter-2xs">
         &copy; {% year %}
-        <a href="/" class="button" data-button-variant="text" {{ indicateActiveHome }}>
-          <span class="font-display">{{ meta.siteName }}</span>
+        <a href="/" class="button" style="--button-color: var(--color-primary);" data-button-variant="text" {{ indicateActiveHome }}>
+          <span class="font-display"">{{ meta.siteName }}</span>
         </a>
-        <small>{{ pkg.version }}</small>
+        <small>v{{ pkg.version }} "{{ meta.versionName }}" </small>
       </div>
       <nav class="cluster gutter-xs" aria-label="{{ meta.navigation.ariaBottom }}">
         {% for item in navigation.bottom %}

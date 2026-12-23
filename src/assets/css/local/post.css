@@ -49,6 +49,17 @@
     margin-block-start: 0em;
 }
 
+.post .prose > p:first-of-type::first-letter {
+    color: var(--hero-color, var(--color-primary));
+    margin-inline-end: .07em;
+    /* border: 2px solid; 
+    border-radius: 8px;  */
+    font-size: 3em;
+    float: inline-start;
+    line-height: .9;
+    font-weight: bold;
+}
+
 .post-hero {
   background-color: var(--hero-bg, var(--color-bg));
   color: var(--hero-caption, var(--color-text));
@@ -128,21 +139,21 @@
 
 :root,
 :root[data-theme='light'] {
-  --hero-color: var(--hero-text_light, var(--color-text));
+  --hero-color: var(--hero-text_light);
 }
 
 /* Dark theme */
 @media (prefers-color-scheme: dark) {
   :root {
-    --hero-color: var(--hero-text_dark, var(--color-text));
+    --hero-color: var(--hero-text_dark);
   }
 }
 :root[data-theme='dark'] {
-  --hero-color: var(--hero-text_dark, var(--color-text));
+  --hero-color: var(--hero-text_dark);
 }
 
 /* Paper/Flexoki light theme */
 :root,
 :root[data-theme='paper'] {
-  --hero-color: var(--hero-text_paper, var(--hero-text_light, var(--color-text)));
+  --hero-color: var(--hero-text_paper, var(--hero-text_light));
 }
